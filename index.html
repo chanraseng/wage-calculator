@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ម៉ាស៊ីនគណនាប្រាក់ឈ្នួល</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2330;--mu:#5d6778;--bd:#d9dfe9;--ac:#0b5ed7;--ok:#0a7a3d;--no:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--card:#19212c;--tx:#e8edf4;--mu:#9aa6b8;--bd:#2c3748;--ac:#5aa2ff;--ok:#4cd38a;--no:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151d;--card:#19212c;--tx:#e8edf4;--mu:#9aa6b8;--bd:#2c3748;--ac:#5aa2ff;--ok:#4cd38a;--no:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Khmer","Khmer OS","Leelawadee UI",system-ui,sans-serif;line-height:1.6}
+.w{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:6px 0 2px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#lg,#th,#ab,#go,#cp{width:auto;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--ac);border-radius:20px;background:var(--card);color:var(--ac);cursor:pointer}
+.sub{color:var(--mu);font-size:13px;margin-bottom:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.c h2{font-size:16px;margin:0 0 8px;color:var(--ac)}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 2px}
+input,select{width:100%;padding:9px;font:inherit;font-size:16px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+input[type=checkbox]{width:auto}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+.r b{white-space:nowrap}
+.pos b{color:var(--ok)}.neg b{color:var(--no)}
+.tot{font-size:17px;font-weight:700}
+.net{background:var(--ac);color:#fff;border-radius:10px;padding:12px;margin-top:8px;display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.note{font-size:12px;color:var(--mu);margin-top:6px}
+details summary{cursor:pointer;font-weight:600;color:var(--ac)}
+.sec{font-size:13px;font-weight:700;margin-top:12px;color:var(--mu)}
+.cr{text-align:center;font-size:13px;font-weight:600;color:var(--mu);margin:14px 0 6px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hd"><h1 data-e="Wage Calculator">ម៉ាស៊ីនគណនាប្រាក់ឈ្នួល</h1><div style="display:flex;gap:6px"><button id="th" type="button" aria-label="Theme">🌙</button><button id="lg" type="button">English</button></div></div>
+<div class="sub" data-e="Enter your details; results are calculated automatically (in USD)">បញ្ចូលព័ត៌មាន ហើយលទ្ធផលគណនាដោយស្វ័យប្រវត្តិ (ជាដុល្លារ USD)</div>
+
+<div class="c"><h2 data-e="1. Employee information">១. ព័ត៌មានកម្មករនិយោជិត</h2>
+<label data-e="Name">ឈ្មោះ</label><input id="name">
+<div class="g"><div><label data-e="Start date">ចាប់ផ្តើមការងារ</label><input type="date" id="start"></div>
+<div><label data-e="End date (if any)">ឈប់ពីការងារ (បើមាន)</label><input type="date" id="end"></div></div>
+<div class="g"><div><label data-e="Contract type">ប្រភេទកិច្ចសន្យា</label><select id="ct"><option>FDC</option><option>UDC</option></select></div>
+<div><label data-e="Pay period">ប្រភេទប្រាក់ខែ</label><select id="mode"><option value="m" data-e="Monthly">ប្រចាំខែ</option><option value="h" data-e="Mid-month (50%)">ពាក់កណ្តាលខែ (50%)</option></select></div></div>
+<label data-e="Contract termination">ការបញ្ចប់កិច្ចសន្យា</label>
+<select id="tm">
+<option value="0" data-e="Not ended (still employed)">មិនទាន់បញ្ចប់ (បន្តធ្វើការ)</option>
+<option value="1" data-e="1. Dismissal for serious misconduct">១. ការបញ្ឈប់ដោយសារកំហុសធ្ងន់</option>
+<option value="2" data-e="2. Dismissal with valid reason">២. ការបញ្ឈប់ដោយមានហេតុផលសមរម្យ</option>
+<option value="3" data-e="3. Dismissal without valid reason">៣. ការបញ្ឈប់ដោយគ្មានហេតុផលសមរម្យ</option>
+<option value="4" data-e="4. Resignation">៤. ការលាឈប់ពីការងារ</option>
+<option value="5" data-e="5. Force majeure (unforeseeable, unavoidable event)">៥. ករណីប្រធានស័ក្ក (Force Majeure)</option>
+</select>
+<div class="g"><div><label data-e="FDC contract end date">ថ្ងៃផុតកំណត់កិច្ចសន្យា (FDC)</label><input type="date" id="fe"></div>
+<div><label data-e="Total annual leave already used before this month (days)">ច្បាប់ប្រចាំឆ្នាំបានប្រើសរុបពីមុនខែនេះ (ថ្ងៃ)</label><input type="number" id="lv" inputmode="decimal" value="0"></div>
+</div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ng"><span data-e="Employer already gave full prior notice">និយោជកបានជូនដំណឹងមុនគ្រប់ចំនួនរួចហើយ</span></label>
+<div class="r pos"><span data-e="Length of service">អាយុការងារ</span><b id="svc">-</b></div>
+</div>
+
+<div class="c"><h2 data-e="2. Salary & benefits">២. ប្រាក់ឈ្នួល និងអត្ថប្រយោជន៍</h2>
+<div class="g">
+<div><label data-e="Base salary ($)">ប្រាក់ឈ្នួលគោល ($)</label><input type="number" id="base" inputmode="decimal" value="210"></div>
+<div><label data-e="Working days in month (before leave)">ថ្ងៃធ្វើការក្នុងខែ (មុនដកច្បាប់)</label><input type="number" id="days" inputmode="decimal" value="26"><div class="note" id="wd"></div></div>
+<div><label data-e="Attendance bonus ($)">ប្រាក់រង្វាន់ធ្វើការទៀងទាត់ ($)</label><input type="number" id="att" inputmode="decimal" value="10"></div>
+<div><label data-e="Transport & accommodation ($)">ធ្វើដំណើរ និងស្នាក់នៅ ($)</label><input type="number" id="trn" inputmode="decimal" value="7"></div>
+<div><label data-e="Skill / position allowance ($)">ប្រាក់ជំនាញ/តួនាទី ($)</label><input type="number" id="skl" inputmode="decimal" value="0"></div>
+<div><label data-e="Piece-rate / KPI bonus ($)">រង្វាន់ផលិតភាព/KPI ($)</label><input type="number" id="kpi" inputmode="decimal" value="0"></div>
+<div><label data-e="Lunch allowance ($)">ថ្លៃបាយថ្ងៃត្រង់ ($)</label><input type="number" id="lun" inputmode="decimal" value="0"></div>
+<div><label data-e="Childcare allowance ($)">ឧបត្ថម្ភទារកដ្ឋាន ($)</label><input type="number" id="chd" inputmode="decimal" value="0"></div>
+<div><label data-e="Other allowances ($)">ឧបត្ថម្ភផ្សេងៗ ($)</label><input type="number" id="oth" inputmode="decimal" value="0"></div>
+<div><label data-e="Union dues ($)">ភាគទានសហជីព ($)</label><input type="number" id="uni" inputmode="decimal" value="0"></div>
+<div><label data-e="Paid annual leave taken this month (days)">ច្បាប់ប្រចាំឆ្នាំប្រើក្នុងខែនេះ (ថ្ងៃ)</label><input type="number" id="lm" inputmode="decimal" value="0"></div>
+<div><label data-e="Avg monthly wage, last 12 months ($) (blank = current wage)">ប្រាក់ឈ្នួលមធ្យម ១២ខែចុងក្រោយ ($) (ទទេ = ប្រើប្រាក់បច្ចុប្បន្ន)</label><input type="number" id="avg" inputmode="decimal" value=""></div></div>
+</div>
+
+<div class="c"><h2 data-e="Other leave taken this month">ច្បាប់ផ្សេងៗក្នុងខែនេះ</h2>
+<div class="g">
+<div><label data-e="Sick leave with medical certificate (days)">ច្បាប់ឈឺ មានសំបុត្រពេទ្យ (ថ្ងៃ)</label><input type="number" id="ls" inputmode="decimal" value="0"></div>
+<div><label data-e="Maternity leave (days, if any)">ច្បាប់សម្រាល (ថ្ងៃ បើមាន)</label><input type="number" id="lmat" inputmode="decimal" value="0"></div>
+<div><label data-e="Special leave (days)">ច្បាប់ពិសេស (ថ្ងៃ)</label><input type="number" id="lsp" inputmode="decimal" value="0"></div>
+<div><label data-e="Sick without certificate / unauthorized absence (days)">ឈប់ឈឺគ្មានសំបុត្រពេទ្យ/ឈប់គ្មានច្បាប់ (ថ្ងៃ)</label><input type="number" id="lu" inputmode="decimal" value="0"></div></div>
+<div class="note" data-e="Tip: leave days are automatically deducted from working days. ">កំណត់ចំណាំ៖ ថ្ងៃឈប់ទាំងអស់ត្រូវបានដកពីថ្ងៃធ្វើការដោយស្វ័យប្រវត្តិ។ </div>
+</div>
+
+<div class="c"><h2 data-e="3. Overtime">៣. ថែមម៉ោង</h2>
+<div class="g"><div><label data-e="Normal day (hours)">ថ្ងៃធម្មតា (ម៉ោង)</label><input type="number" id="ot1" inputmode="decimal" value="0"></div>
+<div><label data-e="Night 22:00-05:00 (hours)">ពេលយប់ 22:00-05:00 (ម៉ោង)</label><input type="number" id="ot2" inputmode="decimal" value="0"></div>
+<div><label data-e="Sunday / holiday (days)">ថ្ងៃអាទិត្យ/បុណ្យជាតិ (ចំនួនថ្ងៃ)</label><input type="number" id="ot3" inputmode="decimal" value="0"></div>
+<div><label data-e="Months for 5% payment">ចំនួនខែសម្រាប់ប្រាក់ 5%</label><input type="number" id="pm" inputmode="decimal" value="6"></div></div>
+</div>
+
+<div class="c"><h2 data-e="4. Tax">៤. ពន្ធ</h2>
+<label data-e="Dependents (spouse + children)">អ្នកពឹងផ្អែក (ប្តី/ប្រពន្ធ + កូន)</label><input type="number" id="dep" inputmode="numeric" value="0">
+</div>
+
+<div class="c"><h2 data-e="Results">លទ្ធផល</h2><div id="rows"></div></div>
+
+<div id="gate" style="text-align:center;margin:6px 0"><button id="ab" type="button">🔒 Admin</button><span id="pw" hidden> <input type="password" id="pin" inputmode="numeric" placeholder="PIN" style="width:120px;display:inline-block"> <button id="go" type="button">OK</button> <span id="pe" style="color:var(--no);font-size:12px"></span></span></div>
+<div class="c" id="adm" hidden style="display:none"><details><summary data-e="⚙️ Edit rates (for administrators)">⚙️ កែអត្រា (សម្រាប់អ្នកគ្រប់គ្រង)</summary>
+<div class="g">
+<div><label data-e="Standard working days/month">ថ្ងៃធ្វើការស្តង់ដារ/ខែ</label><input type="number" id="sd" value="26"></div>
+<div><label data-e="Hours/day">ម៉ោង/ថ្ងៃ</label><input type="number" id="hd" value="8"></div>
+<div><label data-e="Normal OT (×)">OT ធម្មតា (×)</label><input type="number" id="k1" step="0.1" value="1.5"></div>
+<div><label data-e="Night OT (×)">OT យប់ (×)</label><input type="number" id="k2" step="0.1" value="2"></div>
+<div><label data-e="Sunday/holiday OT (×)">OT អាទិត្យ/បុណ្យ (×)</label><input type="number" id="k3" step="0.1" value="2"></div>
+<div><label data-e="OT meal ($/time, ≥2 hrs)">ថ្លៃបាយ OT ($/ដង, ≥២ម៉ោង)</label><input type="number" id="meal" step="0.1" value="0.5"></div>
+<div><label data-e="Seniority bonus ($/year)">រង្វាន់អតីតភាព ($/ឆ្នាំ)</label><input type="number" id="sen" step="0.5" value="2"></div>
+<div><label data-e="5% rate">អត្រា 5%</label><input type="number" id="pc" step="0.5" value="5"></div>
+<div><label data-e="Seniority payment days (full period)">ថ្ងៃបំណាច់អតីតភាព (គ្រប់ឆមាស)</label><input type="number" id="sp1" step="0.5" value="7.5"></div>
+<div><label data-e="Seniority payment days (terminated mid-period)">ថ្ងៃបំណាច់អតីតភាព (ឈប់មុនចុងឆមាស)</label><input type="number" id="sp2" step="0.5" value="7"></div>
+<div><label data-e="Divisor for daily wage (days)">ចែកប្រាក់ឈ្នួលជាថ្ងៃ (ថ្ងៃ)</label><input type="number" id="dv" value="30"></div>
+<div><label data-e="Sick leave pay % (employer)">អត្រាបង់ច្បាប់ឈឺ (%)</label><input type="number" id="ps" value="100"></div>
+<div><label data-e="Maternity leave pay % (employer)">អត្រាបង់ច្បាប់សម្រាល (%)</label><input type="number" id="pmt" value="50"></div>
+<div><label data-e="Special leave pay %">អត្រាបង់ច្បាប់ពិសេស (%)</label><input type="number" id="psp" value="100"></div>
+<div><label data-e="Annual leave accrual (days/month)">ច្បាប់ប្រចាំឆ្នាំ (ថ្ងៃ/ខែ)</label><input type="number" id="lr" step="0.1" value="1.5"></div>
+<div><label data-e="NSSF pension (%)">ប.ស.ស. ប្រាក់សោធន (%)</label><input type="number" id="ns" step="0.1" value="2"></div>
+<div><label data-e="NSSF minimum (KHR)">ប.ស.ស. ទាបបំផុត (រៀល)</label><input type="number" id="nlo" value="400000"></div>
+<div><label data-e="NSSF maximum (KHR)">ប.ស.ស. ខ្ពស់បំផុត (រៀល)</label><input type="number" id="nhi" value="1200000"></div>
+<div><label data-e="Exchange rate (KHR/$)">អត្រាប្តូរប្រាក់ (រៀល/$)</label><input type="number" id="fx" value="4050"></div>
+<div><label data-e="Dependent deduction (KHR)">កាត់បន្ថយអ្នកពឹងផ្អែក (រៀល)</label><input type="number" id="dd" value="150000"></div>
+</div>
+<div style="margin-top:10px"><button id="cp" type="button">📋 Copy rates</button><div class="note" id="cpm"></div><textarea id="cpt" rows="8" style="width:100%;display:none;margin-top:6px;font-size:13px"></textarea></div></details></div>
+
+<div class="note" data-e="⚠️ These results are estimates for reference only. Actual pay depends on factory policy and current law. Termination payments are shown before tax. Please verify against your payroll or the HR department.">⚠️ លទ្ធផលនេះជាការប៉ាន់ស្មានសម្រាប់ជាឯកសារយោងប៉ុណ្ណោះ។ ប្រាក់បៀវត្សពិតប្រាកដអាស្រ័យលើគោលនយោបាយរោងចក្រ និងច្បាប់បច្ចុប្បន្ន។ ប្រាក់ពេលបញ្ចប់កិច្ចសន្យាបង្ហាញមុនកាត់ពន្ធ។ សូមផ្ទៀងផ្ទាត់ជាមួយបញ្ជីប្រាក់ខែ ឬផ្នែកធនធានមនុស្ស។</div>
+<div class="note" style="text-align:center" data-e="Rates last updated: 27 Nov 2026">អត្រាធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ ២៧ វិច្ឆិកា ២០២៦</div>
+<div class="cr" data-e="Created by Mr. Chanra Seng">បង្កើតដោយលោក សេង ចាន់រ៉ា</div>
+<div style="text-align:center;font-size:13px;margin-bottom:6px"><a href="https://www.linkedin.com/in/chanraseng91/" target="_blank" rel="noopener noreferrer" style="color:var(--ac);text-decoration:none;font-weight:600">🔗 LinkedIn</a></div>
+<div class="note" style="text-align:center" data-e="Found an error or have a suggestion? Please send feedback via the LinkedIn link above.">រកឃើញកំហុស ឬមានមតិផ្តល់ជូន? សូមផ្ញើមតិកែលម្អតាម LinkedIn ខាងលើ។</div>
+</div>
+<script>
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;
+let EN=false;const T=(k,e)=>EN?e:k;
+const f=v=>"$"+(Math.round(v*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const D=s=>s?new Date(s+"T00:00:00"):null;
+function svc(){
+  const a=D($("start").value);if(!a)return{y:0,tm:0,txt:"-"};
+  const b=D($("end").value)||new Date();
+  let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();
+  if(b.getDate()<a.getDate())m--;if(m<0)m=0;
+  const d=Math.max(0,Math.round((b-new Date(a.getFullYear(),a.getMonth()+m,a.getDate()))/864e5));return{y:Math.floor(m/12),tm:m,txt:Math.floor(m/12)+T(" ឆ្នាំ "," yrs ")+(m%12)+T(" ខែ "," mo ")+d+T(" ថ្ងៃ"," days")};
+}
+const TB=[[1500000,0,0],[2000000,.05,75000],[8500000,.1,175000],[12500000,.15,600000],[1e12,.2,1225000]];
+function tax(r){if(r<=0)return{t:0,rate:0,ded:0};const b=TB.find(x=>r<=x[0]);return{t:Math.max(0,r*b[1]-b[2]),rate:b[1],ded:b[2]}}
+function noticeDays(m){return m<6?7:m<24?15:m<60?30:m<120?60:90}
+function calc(){
+  const S=svc();$("svc").textContent=S.txt;
+  const half=$("mode").value==="h",ct=$("ct").value,tm=+$("tm").value;
+  const base=n("base"),sd=n("sd")||26,hd=n("hd")||8,fx=n("fx")||4000;
+  const hr=base/sd/hd,fixed=half?.5:1;
+  const lvd=n("lm")+n("ls")+n("lmat")+n("lsp")+n("lu"),wd=Math.max(0,n("days")-lvd);
+  $("wd").textContent=T("ថ្ងៃធ្វើការជាក់ស្តែង (ដកច្បាប់ "+lvd+" ថ្ងៃ)៖ ","Actual working days (after "+lvd+" leave days): ")+wd;
+  const basePay=Math.min(base,base/sd*wd)*fixed;
+  const ot1=half?0:hr*n("ot1")*n("k1"),ot2=half?0:hr*n("ot2")*n("k2"),ot3=half?0:hr*n("ot3")*hd*n("k3");
+  const meal=half?0:(Math.floor((n("ot1")+n("ot2"))/2)+Math.floor(n("ot3")))*n("meal");
+  const sen=S.y*n("sen")*fixed;
+  const att=n("lu")>0?0:n("att")*fixed,trn=n("trn")*fixed,skl=n("skl")*fixed,kpi=half?0:n("kpi"),lun=n("lun")*fixed,chd=n("chd")*fixed,oth=n("oth")*fixed;
+  const lm=n("lm"),avg=n("avg"),dr0=(avg>0?avg:base+n("att")+n("trn")+n("skl")+n("kpi")+n("lun")+n("chd")+n("oth"))/sd,spay=n("ls")*dr0*n("ps")/100,mpay=n("lmat")*dr0*n("pmt")/100,xpay=n("lsp")*dr0*n("psp")/100,lpay=lm*((avg>0?avg:base+n("att")+n("trn")+n("skl")+n("kpi")+n("lun")+n("chd")+n("oth"))/sd);
+  const gross=basePay+ot1+ot2+ot3+meal+sen+att+trn+skl+kpi+lun+chd+oth+lpay+spay+mpay+xpay;
+  const nss=Math.min(Math.max(gross*fx,n("nlo")),n("nhi"))*n("ns")/100/fx;
+  const taxable=(gross-trn-lun-chd-meal-nss)*fx-n("dep")*n("dd");
+  const tb=tax(taxable),tx=tb.t/fx;
+  const uni=n("uni"),ded=nss+tx+uni;
+  // termination
+  const W=base+n("att")+n("trn")+n("skl")+n("kpi")+n("lun")+n("chd")+n("oth"),daily=W/(n("dv")||30);
+  const endD=D($("end").value),startD=D($("start").value);
+  const months=endD?Math.min(n("pm"),Math.max(S.tm,1)):n("pm");
+  const five=ct==="FDC"?base*n("pc")/100*months:0;
+  let spDays=0;
+  if(ct==="UDC"){
+    spDays=n("sp1");
+    if(endD){const ps=new Date(endD.getFullYear(),endD.getMonth()<6?0:6,1),from=startD&&startD>ps?startD:ps;
+      if((endD-from)/864e5<30)spDays=0;
+      else{const last=new Date(endD.getFullYear(),endD.getMonth()<6?5:11,endD.getMonth()<6?30:31);if(endD<last)spDays=n("sp2")}}
+  }
+  const sp=spDays*daily;
+  const nd=ct==="UDC"?noticeDays(S.tm):0;
+  const noticePay=(ct==="UDC"&&(tm===2||tm===3)&&!$("ng").checked)?nd*daily:0;
+  const fe=D($("fe").value);
+  let dmg=0;
+  const ref=endD||new Date();if(ct==="FDC"&&(tm===2||tm===3)&&fe&&fe>ref){dmg=W*((fe-ref)/864e5/30)}
+  const acc=n("lr")*S.tm,rem=Math.max(0,acc-n("lv")-lm),leave=tm>0?rem*daily:0;
+  const term=noticePay+leave+sp+five+dmg;
+  const R=[],add=(l,v,c)=>R.push(`<div class="r ${c||""}"><span>${l}</span><b>${f(v)}</b></div>`),sec=t=>R.push(`<div class="sec">${t}</div>`);
+  if($("name").value)R.push(`<div class="r"><span>${T("ឈ្មោះ","Name")}</span><b>${$("name").value.replace(/</g,"&lt;")}</b></div>`);
+  sec(T("ចំណូលប្រចាំខែ","Monthly earnings"));
+  add(T("ប្រាក់ឈ្នួលគោល","Base salary"),basePay,"pos");
+  add(T("ប្រាក់ច្បាប់ប្រចាំឆ្នាំ (","Paid annual leave (")+lm+T(" ថ្ងៃ)"," days)"),lpay,"pos");
+  add(T("ប្រាក់ច្បាប់ឈឺ មានសំបុត្រពេទ្យ (","Sick leave with certificate (")+n("ls")+T(" ថ្ងៃ · "," days · ")+n("ps")+"%)",spay,"pos");
+  add(T("ប្រាក់ច្បាប់សម្រាល (","Maternity leave pay (")+n("lmat")+T(" ថ្ងៃ · "," days · ")+n("pmt")+"%)",mpay,"pos");
+  add(T("ប្រាក់ច្បាប់ពិសេស (","Special leave pay (")+n("lsp")+T(" ថ្ងៃ · "," days · ")+n("psp")+"%)",xpay,"pos");
+  add(T("ប្រាក់រង្វាន់ធ្វើការទៀងទាត់","Attendance bonus"),att,"pos");
+  if(n("lu")>0)R.push(`<div class="note">${T("ឈប់គ្មានច្បាប់ "+n("lu")+" ថ្ងៃ៖ ដាច់ប្រាក់ឈ្នួល ","Unauthorized absence "+n("lu")+" days: wage lost ")+f(n("lu")*base/sd)+T(" និងដាច់ប្រាក់រង្វាន់ធ្វើការទៀងទាត់ "," and attendance bonus lost ")+f(n("att")*fixed)}</div>`);
+  add(T("ធ្វើដំណើរ និងស្នាក់នៅ","Transport & accommodation"),trn,"pos");
+  add(T("រង្វាន់អតីតភាពការងារ (","Seniority bonus (")+S.y+T(" ឆ្នាំ)"," yrs)"),sen,"pos");
+  add(T("ប្រាក់ជំនាញ/តួនាទី","Skill / position allowance"),skl,"pos");
+  add(T("រង្វាន់ផលិតភាព/KPI","Piece-rate / KPI bonus"),kpi,"pos");
+  add(T("ថ្លៃបាយថ្ងៃត្រង់","Lunch allowance"),lun,"pos");
+  add(T("ឧបត្ថម្ភទារកដ្ឋាន","Childcare allowance"),chd,"pos");
+  add(T("ឧបត្ថម្ភផ្សេងៗ","Other allowances"),oth,"pos");
+  sec(T("ថែមម៉ោង (អត្រា/ម៉ោង ","Overtime (rate/hour ")+f(hr)+")");
+  add(T("ថែមម៉ោងថ្ងៃធម្មតា","Overtime - normal day"),ot1,"pos");
+  add(T("ថែមម៉ោងពេលយប់","Overtime - night"),ot2,"pos");
+  add(T("ថ្ងៃអាទិត្យ/បុណ្យជាតិ","Sunday / public holiday"),ot3,"pos");
+  add(T("ថ្លៃបាយថែមម៉ោង","OT meal allowance"),meal,"pos");
+  R.push(`<div class="r tot"><span>${T("សរុបចំណូល","Total earnings")}</span><b>${f(gross)}</b></div>`);
+  sec(T("ការកាត់ទុក","Deductions"));
+  add(T("ភាគទាន ប.ស.ស. (ប្រាក់សោធន)","NSSF pension contribution"),nss,"neg");
+  add(T("ពន្ធលើប្រាក់បៀវត្ស","Salary tax"),tx,"neg");
+  R.push(`<div class="note">${T("ចំណូលជាប់ពន្ធ ","Taxable income ")+Math.max(0,Math.round(taxable)).toLocaleString("en-US")+T(" រៀល × "," KHR × ")+(tb.rate*100)+"% − "+tb.ded.toLocaleString("en-US")+" = "+Math.round(tb.t).toLocaleString("en-US")+T(" រៀល"," KHR")}</div>`);
+  add(T("ភាគទានសហជីព","Union dues"),uni,"neg");
+  R.push(`<div class="net"><span>${T("ប្រាក់ទទួលសុទ្ធ","Net pay")}</span><span>${f(gross-ded)}</span></div>`);
+  sec(T("ប្រាក់ពេលបញ្ចប់កិច្ចសន្យា/ប្រាក់បំណាច់ (ដាច់ដោយឡែក)","Termination / indemnity payments (separate)"));
+  add(ct==="FDC"?T("ប្រាក់ជំនួសការជូនដំណឹងមុន (មិនអនុវត្តសម្រាប់ FDC)","Pay in lieu of notice (not applicable to FDC)"):T("ប្រាក់ជំនួសការជូនដំណឹងមុន ("+nd+" ថ្ងៃ)","Pay in lieu of notice ("+nd+" days)"),noticePay,"pos");
+  R.push(`<div class="note">${T("ច្បាប់ប្រចាំឆ្នាំ៖ ទទួលបាន ","Annual leave: accrued ")+acc+T(" ថ្ងៃ · បានប្រើ "," days · used ")+(n("lv")+lm)+T(" ថ្ងៃ · នៅសល់ "," days · remaining ")+rem+T(" ថ្ងៃ"," days")}</div>`);
+  add(T("ប្រាក់ច្បាប់ប្រចាំឆ្នាំនៅសល់","Unused annual leave pay"),leave,"pos");
+  add(T("ប្រាក់បំណាច់អតីតភាព UDC (","Seniority payment UDC (")+spDays+T(" ថ្ងៃ)"," days)"),sp,"pos");
+  add(T("ប្រាក់ 5% (FDC) ","5% payment (FDC) ")+"("+(ct==="FDC"?n("pc")+"% × "+months+T(" ខែ"," mo"):"-")+")",five,"pos");
+  add(T("សំណងបញ្ចប់ FDC មុនកំណត់","FDC early-termination damages"),dmg,"pos");
+  R.push(`<div class="r tot"><span>${T("សរុបប្រាក់ពេលបញ្ចប់","Total termination payments")}</span><b>${f(term)}</b></div>`);
+  if(tm===3&&ct==="UDC")R.push(`<div class="note">${T("ករណី UDC បញ្ឈប់ដោយគ្មានហេតុផលសមរម្យ៖ សំណងខូចខាតបន្ថែមអាស្រ័យលើការចរចា ឬសេចក្តីសម្រេចក្រុមប្រឹក្សាអាជ្ញាកណ្តាល/តុលាការ មិនរួមបញ្ចូលក្នុងការគណនានេះទេ។","UDC dismissed without valid reason: additional damages depend on negotiation or an Arbitration Council/court decision and are not included here.")}</div>`);
+  if(ct==="FDC"&&(tm===2||tm===3))R.push(`<div class="note">${T("FDC បញ្ចប់មុនកំណត់៖ មិនមានប្រាក់ជំនួសការជូនដំណឹងទេ ប៉ុន្តែមានសំណង៖ សូមបញ្ចូល \"ថ្ងៃផុតកំណត់កិច្ចសន្យា (FDC)\" ដើម្បីគណនា។","FDC ended early: no pay in lieu of notice, but damages apply. Enter the FDC contract end date to calculate.")}</div>`);
+  if(tm===1)R.push(`<div class="note">${T("កំហុសធ្ងន់៖ មិនមានប្រាក់ជំនួសការជូនដំណឹងមុន ឬសំណងឡើយ។","Serious misconduct: no pay in lieu of notice or damages.")}</div>`);
+  if(tm===4&&ct==="UDC")R.push(`<div class="note">${T("លាឈប់៖ កម្មករត្រូវជូនដំណឹងមុន "+nd+" ថ្ងៃ ហើយមិនមានប្រាក់ជំនួសការជូនដំណឹងទេ។","Resignation: the worker must give "+nd+" days' notice; no pay in lieu applies.")}</div>`);
+  $("rows").innerHTML=R.join("");
+}
+const els=[...document.querySelectorAll("[data-e]")];els.forEach(e=>e.dataset.k=e.textContent);
+$("lg").onclick=()=>{EN=!EN;els.forEach(e=>e.textContent=EN?e.dataset.e:e.dataset.k);document.documentElement.lang=EN?"en":"km";document.title=EN?"Wage Calculator":"ម៉ាស៊ីនគណនាប្រាក់ឈ្នួល";$("lg").textContent=EN?"ខ្មែរ":"English";calc()};
+const mq=window.matchMedia("(prefers-color-scheme: dark)");
+const curTh=()=>document.documentElement.dataset.theme||(mq.matches?"dark":"light");
+const icon=()=>$("th").textContent=curTh()==="dark"?"☀️":"🌙";
+const H="f2f8f0ed84ef3b763ecf7d6325035a36593dbdf6bf6986b8820f036cf50d6e44";
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+$("ab").onclick=()=>{$("pw").hidden=!$("pw").hidden;$("pe").textContent=""};
+$("pin").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("go").onclick=async()=>{let ok=false;try{ok=(await sha($("pin").value))===H}catch(e){}if(ok){$("adm").hidden=false;$("adm").style.display="";$("pw").hidden=true;$("pin").value=""}else{$("pe").textContent=T("PIN មិនត្រឹមត្រូវ","Wrong PIN")}};
+$("cp").onclick=async()=>{const ids=["sd","hd","k1","k2","k3","meal","sen","pc","sp1","sp2","dv","ps","pmt","psp","lr","ns","nlo","nhi","fx","dd"];const txt="Wage calculator rates:\n"+ids.map(i=>$(i).previousElementSibling.dataset.e+": "+$(i).value).join("\n");const ta=$("cpt");ta.value=txt;ta.style.display="block";let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}ta.select();$("cpm").textContent=ok?T("បានចម្លងរួច! សូមបិទភ្ជាប់ (Paste) ក្នុងការសន្ទនាជាមួយ Claude។","Copied! Paste it into your chat with Claude."):T("សូមចុចលើអក្សរខាងក្រោម រួចចម្លង (Copy) ដោយដៃ។","Please select and copy the text below manually.")};
+$("th").onclick=()=>{document.documentElement.dataset.theme=curTh()==="dark"?"light":"dark";icon()};
+icon();
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>
