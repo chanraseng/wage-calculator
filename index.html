@@ -88,7 +88,8 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}
 <div class="c"><h2 data-e="3. Overtime">៣. ថែមម៉ោង</h2>
 <div class="g"><div><label data-e="Normal day (hours)">ថ្ងៃធម្មតា (ម៉ោង)</label><input type="number" id="ot1" inputmode="decimal" value="0"></div>
 <div><label data-e="Night 22:00-05:00 (hours)">ពេលយប់ 22:00-05:00 (ម៉ោង)</label><input type="number" id="ot2" inputmode="decimal" value="0"></div>
-<div><label data-e="Sunday / holiday (days)">ថ្ងៃអាទិត្យ/បុណ្យជាតិ (ចំនួនថ្ងៃ)</label><input type="number" id="ot3" inputmode="decimal" value="0"></div>
+<div><label data-e="Sunday work (days)">ធ្វើការថ្ងៃអាទិត្យ (ចំនួនថ្ងៃ)</label><input type="number" id="ot3" inputmode="decimal" value="0"></div>
+<div><label data-e="Public holiday work (days)">ធ្វើការថ្ងៃបុណ្យជាតិ (ចំនួនថ្ងៃ)</label><input type="number" id="ot4" inputmode="decimal" value="0"></div>
 <div><label data-e="Months for 5% payment">ចំនួនខែសម្រាប់ប្រាក់ 5%</label><input type="number" id="pm" inputmode="decimal" value="6"></div></div>
 </div>
 
@@ -105,7 +106,8 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}
 <div><label data-e="Hours/day">ម៉ោង/ថ្ងៃ</label><input type="number" id="hd" value="8"></div>
 <div><label data-e="Normal OT (×)">OT ធម្មតា (×)</label><input type="number" id="k1" step="0.1" value="1.5"></div>
 <div><label data-e="Night OT (×)">OT យប់ (×)</label><input type="number" id="k2" step="0.1" value="2"></div>
-<div><label data-e="Sunday/holiday OT (×)">OT អាទិត្យ/បុណ្យ (×)</label><input type="number" id="k3" step="0.1" value="2"></div>
+<div><label data-e="Sunday OT (×)">OT ថ្ងៃអាទិត្យ (×)</label><input type="number" id="k3" step="0.1" value="2"></div>
+<div><label data-e="Public holiday work (×, 1+1)">ធ្វើការថ្ងៃបុណ្យជាតិ (×, 1+1)</label><input type="number" id="kh" step="0.1" value="2"></div>
 <div><label data-e="OT meal ($/time, ≥2 hrs)">ថ្លៃបាយ OT ($/ដង, ≥២ម៉ោង)</label><input type="number" id="meal" step="0.1" value="0.5"></div>
 <div><label data-e="Seniority bonus ($/year)">រង្វាន់អតីតភាព ($/ឆ្នាំ)</label><input type="number" id="sen" step="0.5" value="2"></div>
 <div><label data-e="5% rate">អត្រា 5%</label><input type="number" id="pc" step="0.5" value="5"></div>
@@ -126,7 +128,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}
 
 <div class="note" data-e="⚠️ These results are estimates for reference only. Actual pay depends on factory policy and current law. Termination payments are shown before tax. Please verify against your payroll or the HR department.">⚠️ លទ្ធផលនេះជាការប៉ាន់ស្មានសម្រាប់ជាឯកសារយោងប៉ុណ្ណោះ។ ប្រាក់បៀវត្សពិតប្រាកដអាស្រ័យលើគោលនយោបាយរោងចក្រ និងច្បាប់បច្ចុប្បន្ន។ ប្រាក់ពេលបញ្ចប់កិច្ចសន្យាបង្ហាញមុនកាត់ពន្ធ។ សូមផ្ទៀងផ្ទាត់ជាមួយបញ្ជីប្រាក់ខែ ឬផ្នែកធនធានមនុស្ស។</div>
 <div class="note" style="text-align:center" data-e="Rates last updated: 27 Nov 2026">អត្រាធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ ២៧ វិច្ឆិកា ២០២៦</div>
-<div class="cr" data-e="Created by Mr. Chanra Seng">បង្កើតដោយលោក សេង ចាន់រ៉ា</div>
+<div class="cr" data-e="Created by Mr. Chanra Seng - HR Administration & Compliance Specialist">បង្កើតដោយលោក សេង ចាន់រ៉ា - ជំនាញរដ្ឋបាលធនធានមនុស្ស និងអនុលោមភាព</div>
 <div style="text-align:center;font-size:13px;margin-bottom:6px"><a href="https://www.linkedin.com/in/chanraseng91/" target="_blank" rel="noopener noreferrer" style="color:var(--ac);text-decoration:none;font-weight:600">🔗 LinkedIn</a></div>
 <div class="note" style="text-align:center" data-e="Found an error or have a suggestion? Please send feedback via the LinkedIn link above.">រកឃើញកំហុស ឬមានមតិផ្តល់ជូន? សូមផ្ញើមតិកែលម្អតាម LinkedIn ខាងលើ។</div>
 </div>
@@ -150,15 +152,15 @@ function calc(){
   const half=$("mode").value==="h",ct=$("ct").value,tm=+$("tm").value;
   const base=n("base"),sd=n("sd")||26,hd=n("hd")||8,fx=n("fx")||4000;
   const hr=base/sd/hd,fixed=half?.5:1;
-  const lvd=n("lm")+n("ls")+n("lmat")+n("lsp")+n("lu"),wd=Math.max(0,n("days")-lvd);
-  $("wd").textContent=T("ថ្ងៃធ្វើការជាក់ស្តែង (ដកច្បាប់ "+lvd+" ថ្ងៃ)៖ ","Actual working days (after "+lvd+" leave days): ")+wd;
+  const lvd=n("lm")+n("ls")+n("lmat")+n("lsp")+n("lu"),hol=half?0:n("ot4"),wd=Math.max(0,n("days")-lvd-hol);
+  $("wd").textContent=T("ថ្ងៃធ្វើការជាក់ស្តែង (ដកថ្ងៃឈប់/ថ្ងៃបុណ្យធ្វើការ "+(lvd+hol)+" ថ្ងៃ)៖ ","Actual working days (after deducting "+(lvd+hol)+" leave/holiday-worked days): ")+wd;
   const basePay=Math.min(base,base/sd*wd)*fixed;
-  const ot1=half?0:hr*n("ot1")*n("k1"),ot2=half?0:hr*n("ot2")*n("k2"),ot3=half?0:hr*n("ot3")*hd*n("k3");
-  const meal=half?0:(Math.floor((n("ot1")+n("ot2"))/2)+Math.floor(n("ot3")))*n("meal");
+  const ot1=half?0:hr*n("ot1")*n("k1"),ot2=half?0:hr*n("ot2")*n("k2"),ot3=half?0:hr*n("ot3")*hd*n("k3"),ot4=half?0:hr*n("ot4")*hd*n("kh");
+  const meal=half?0:(Math.floor((n("ot1")+n("ot2"))/2)+Math.floor(n("ot3"))+Math.floor(n("ot4")))*n("meal");
   const sen=S.y*n("sen")*fixed;
   const att=n("lu")>0?0:n("att")*fixed,trn=n("trn")*fixed,skl=n("skl")*fixed,kpi=half?0:n("kpi"),lun=n("lun")*fixed,chd=n("chd")*fixed,oth=n("oth")*fixed;
   const lm=n("lm"),avg=n("avg"),dr0=(avg>0?avg:base+n("att")+n("trn")+n("skl")+n("kpi")+n("lun")+n("chd")+n("oth"))/sd,spay=n("ls")*dr0*n("ps")/100,mpay=n("lmat")*dr0*n("pmt")/100,xpay=n("lsp")*dr0*n("psp")/100,lpay=lm*((avg>0?avg:base+n("att")+n("trn")+n("skl")+n("kpi")+n("lun")+n("chd")+n("oth"))/sd);
-  const gross=basePay+ot1+ot2+ot3+meal+sen+att+trn+skl+kpi+lun+chd+oth+lpay+spay+mpay+xpay;
+  const gross=basePay+ot1+ot2+ot3+meal+sen+att+trn+skl+kpi+lun+chd+oth+lpay+spay+mpay+xpay+ot4;
   const nss=Math.min(Math.max(gross*fx,n("nlo")),n("nhi"))*n("ns")/100/fx;
   const taxable=(gross-trn-lun-chd-meal-nss)*fx-n("dep")*n("dd");
   const tb=tax(taxable),tx=tb.t/fx;
@@ -203,7 +205,8 @@ function calc(){
   sec(T("ថែមម៉ោង (អត្រា/ម៉ោង ","Overtime (rate/hour ")+f(hr)+")");
   add(T("ថែមម៉ោងថ្ងៃធម្មតា","Overtime - normal day"),ot1,"pos");
   add(T("ថែមម៉ោងពេលយប់","Overtime - night"),ot2,"pos");
-  add(T("ថ្ងៃអាទិត្យ/បុណ្យជាតិ","Sunday / public holiday"),ot3,"pos");
+  add(T("ធ្វើការថ្ងៃអាទិត្យ (ថ្ងៃស្រាកប្រចាំសប្តាហ៍)","Sunday work (weekly rest day)"),ot3,"pos");
+  add(T("ធ្វើការថ្ងៃបុណ្យជាតិ (1+1)","Public holiday work (1+1)"),ot4,"pos");
   add(T("ថ្លៃបាយថែមម៉ោង","OT meal allowance"),meal,"pos");
   R.push(`<div class="r tot"><span>${T("សរុបចំណូល","Total earnings")}</span><b>${f(gross)}</b></div>`);
   sec(T("ការកាត់ទុក","Deductions"));
